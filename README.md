@@ -5,15 +5,15 @@ Osobista aplikacja, która zbiera oferty sprzedaży **działek i domów** z OLX 
 nieinteresujące oferty i **powiadamia na Telegramie** o nowych. Każde ogłoszenie ma zapisany link do źródła —
 przycisk „Otwórz ofertę” jest na liście, w popupie na mapie i w powiadomieniu.
 
-Stack: Vite + React 19 + Tailwind 4 + Leaflet (statyczny SPA) · Netlify Functions (Hono) · Postgres (Supabase)
-przez Drizzle ORM · PGlite do lokalnego startu i testów. Kod po angielsku, UI po polsku.
+Stack: Vite + React 19 + Tailwind 4 + Leaflet (statyczny SPA) · Vercel Functions (Hono) · Postgres (Neon lub
+Supabase) przez Drizzle ORM · PGlite do lokalnego startu i testów. Kod po angielsku, UI po polsku.
 
 ## Szybki start (lokalnie, bez żadnych kont)
 
 ```bash
 pnpm install
 pnpm db:migrate            # tworzy lokalną bazę PGlite w .data/dev (DATABASE_URL domyślnie pglite://.data/dev)
-pnpm dev                   # http://localhost:5173 — Vite + emulacja funkcji Netlify (/api/*)
+pnpm dev                   # http://localhost:5173 — Vite, a /api/* obsługuje ta sama aplikacja Hono co na produkcji
 ```
 
 W aplikacji: **Pobieranie → „Pobierz nowe oferty”**. Pierwsze pełne zasilenie lepiej zrobić z terminala
@@ -26,32 +26,82 @@ pnpm worker --mode backfill
 > PGlite jest bazą jednoprocesową: nie uruchamiaj `pnpm worker` równolegle z `pnpm dev` na tej samej bazie
 > plikowej. Z Supabase (poniżej) ten problem nie występuje.
 
-## Produkcja: Supabase + Netlify
+## Produkcja: Postgres + Vercel
 
-1. **Supabase** — nowy projekt (region Frankfurt). W *Project settings → Database → Connection string* skopiuj:
-   - *Transaction pooler* (port **6543**) → `DATABASE_URL`
-   - *Session pooler* (port **5432**) → `DATABASE_URL_MIGRATIONS`
-   Bezpośredni host `db.<ref>.supabase.co` jest tylko IPv6 — z Netlify trzeba używać poolera.
+1. **Baza** — Postgres z poolerem połączeń.
+   - Neon: adres z włączonym *Connection pooling* (host z `-pooler`) → `DATABASE_URL`; adres migracji jest z niego
+     wyliczany (host bez `-pooler`), więc `DATABASE_URL_MIGRATIONS` można pominąć.
+   - Supabase: *Project settings → Database → Connection string* → *Transaction pooler* (port **6543**) →
+     `DATABASE_URL`, *Session pooler* (port **5432**) → `DATABASE_URL_MIGRATIONS`. Bezpośredni host
+     `db.<ref>.supabase.co` jest tylko IPv6 — z funkcji Vercela trzeba używać poolera.
 2. Lokalnie: `cp .env.example .env`, wklej oba adresy, `pnpm db:migrate`, `pnpm worker --mode backfill`.
 3. **Telegram** — u [@BotFather](https://t.me/BotFather) `/newbot` → token. Napisz coś do bota, potem otwórz
    `https://api.telegram.org/bot<TOKEN>/getUpdates` i odczytaj `message.chat.id`. Ustaw `TELEGRAM_BOT_TOKEN`
    i `TELEGRAM_CHAT_ID`. W aplikacji *Ustawienia → Wyślij test*.
-4. **Netlify** — podłącz repozytorium, build `pnpm build`, publish `dist` (jest w `netlify.toml`). W panelu ustaw
-   zmienne z `.env.example` (co najmniej `DATABASE_URL`, `APP_BASE_URL`, token i chat Telegrama).
-   Deploy produkcyjny na planie kredytowym kosztuje 15 kredytów — iteruj na deploy preview (0 kredytów).
-5. Po pierwszym deployu sprawdź `GET /api/health` i w logach funkcji, czy OLX odpowiada 200 z IP Netlify.
-   Jeśli 403: ustaw `OLX_PROXY_URL` **albo** `WORKER_SOURCES=otodom` na Netlify i pobieraj OLX lokalnie
+4. **Vercel** (plan Hobby, 0 zł) — konfiguracja hostingu jest w `vercel.json`; to, co trzeba wyklikać ręcznie,
+   opisuje sekcja [Vercel setup](#vercel-setup) poniżej.
+5. Po pierwszym deployu sprawdź `GET /api/health` i w logach funkcji, czy OLX odpowiada 200 z IP Vercela.
+   Jeśli 403: ustaw `OLX_PROXY_URL` **albo** `WORKER_SOURCES=otodom` na Vercelu i pobieraj OLX lokalnie
    (`WORKER_SOURCES=olx pnpm worker --mode incremental`) na tę samą bazę.
-6. Harmonogram: funkcja `scrape-tick` budzi się co 30 min (`netlify.toml`); faktyczne pobieranie włączasz w
-   *Ustawienia → Automatyczne pobieranie* (interwał, godziny aktywne). Przy wyłączonym automacie tick nic nie robi —
-   zakolejkowane zadania dokańcza kolejne kliknięcie w aplikacji albo `pnpm worker`. Lokalnie:
-   `npx netlify-cli functions:invoke scrape-tick`.
+6. Harmonogram: `GET /api/tick` wywołuje co 10 min zewnętrzny pinger (cron-job.org), bo cron Vercela na planie
+   Hobby działa najwyżej raz dziennie (jest ustawiony w `vercel.json` jako zabezpieczenie). Faktyczne pobieranie
+   włączasz w *Ustawienia → Automatyczne pobieranie* (interwał, godziny aktywne). Przy wyłączonym automacie tick
+   nic nie robi — zakolejkowane zadania dokańcza kolejne kliknięcie w aplikacji albo `pnpm worker`. Lokalnie
+   odpowiednikiem ticku jest `pnpm worker --mode incremental`.
+
+## Vercel setup
+
+Jednorazowa konfiguracja po stronie właściciela (konta i sekrety). Reszta — build, funkcje, nagłówki, przepisania
+ścieżek, region `iad1`, limit 300 s, dzienny cron — jest w `vercel.json`.
+
+1. **Import repozytorium**: vercel.com → *Add New… → Project* → wskaż repozytorium z GitHuba. Preset *Vite*,
+   komenda builda (`pnpm db:migrate && pnpm build`) i katalog `dist` wczytają się z `vercel.json`, Node 22 z
+   `package.json` — niczego nie nadpisuj. Zmienne z punktu 2 wpisz **przed** kliknięciem *Deploy*: import od razu
+   buduje gałąź główną jako produkcję, a build uruchamia migracje na `DATABASE_URL_MIGRATIONS`.
+2. **Zmienne środowiskowe** (*Settings → Environment Variables*, środowiska Production i Preview):
+
+   | Zmienna | Wartość |
+   |---|---|
+   | `DATABASE_URL` | adres bazy przez pooler (funkcje) |
+   | `DATABASE_URL_MIGRATIONS` | adres bezpośredni do migracji w trakcie builda (Neon/Supabase: można pominąć, jest wyliczany) |
+   | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | jak lokalnie |
+   | `APP_SECRET` | hasło do operacji zapisu w aplikacji |
+   | `CRON_SECRET` | losowy ciąg, same litery i cyfry, np. `openssl rand -hex 32` |
+   | `SCRAPE_TICK_BUDGET_MS` | `240000` |
+
+   Opcjonalnie `OLX_PROXY_URL` i `WORKER_SOURCES`. Na tej samej stronie zostaw zaznaczone *Enable access to System
+   Environment Variables*: aplikacja rozpoznaje po nich Vercela (`VERCEL`), a linki w powiadomieniach biorą z nich
+   domenę produkcyjną, więc `APP_BASE_URL` nie jest potrzebny. Deploy preview bez `DATABASE_URL` się nie zbuduje
+   (migracje nie mają bazy), a z nim pracuje na tej samej bazie co produkcja i jego build też ją migruje.
+3. **Sprawdzenie** (podstaw domenę projektu):
+
+   ```bash
+   curl https://<domena>/api/health
+   curl -i https://<domena>/api/tick                                          # 401
+   curl -i -H "Authorization: Bearer <CRON_SECRET>" https://<domena>/api/tick  # 202
+   ```
+
+   Po odpowiedzi 202 tick pracuje dalej w tle do `SCRAPE_TICK_BUDGET_MS`; przy włączonym automatycznym pobieraniu
+   przebieg pojawia się w zakładce „Pobieranie”.
+4. **cron-job.org** — nowe zadanie: URL `https://<domena>/api/tick`, co 10 minut, metoda GET, w *Advanced →
+   Headers* nagłówek `Authorization: Bearer <CRON_SECRET>`. Endpoint odpowiada od razu, więc limit 30 s pingera
+   nie przeszkadza; w historii zadania powinno być `202`. Pinger musi celować w domenę produkcyjną — deploye
+   preview są domyślnie za logowaniem Vercela (otwieraj je w przeglądarce zalogowanej do Vercela).
+5. **Cron Vercela** (`vercel.json`, raz dziennie ok. 10:00 UTC) sam wysyła ten sam `CRON_SECRET` i działa tylko
+   na produkcji. Po zmianie `CRON_SECRET` zrób nowy deploy i popraw nagłówek w cron-job.org.
+6. Gdy wszystko działa, wyłącz stronę na Netlify.
+
+Funkcje: `api/index.mjs` i `api/tick.mjs` to tylko wejścia dla Vercela; właściwy kod
+(`server/functions/*.ts`) pakuje `pnpm build:functions` (esbuild → `api/_build/`), które Vercel uruchamia sam
+jako skrypt `vercel-build` przed zbudowaniem każdej funkcji. Deploy — także produkcyjny — nic nie kosztuje, ale
+uruchamia migracje, więc zmiany schematu sprawdzaj najpierw lokalnie.
 
 ## Jak to działa
 
 - **Kolejka zadań w Postgresie + worker z budżetem czasu** (`server/jobs`). Każde wywołanie (porcja z UI, tick
   harmonogramu, lokalny CLI) przetwarza zadania przez ≤ `SCRAPE_STEP_BUDGET_MS` i zapisuje kursor, więc praca
-  jest wznawialna i mieści się w limicie 10 s funkcji Netlify. Jedna blokada (`worker_lease`) — jeden worker naraz.
+  jest wznawialna i mieści się w limicie czasu funkcji. Tick harmonogramu ma własny, dłuższy budżet
+  `SCRAPE_TICK_BUDGET_MS` (na Vercelu 240 s z limitu 300 s). Jedna blokada (`worker_lease`) — jeden worker naraz.
 - **Źródła** (`server/sources`): OLX przez publiczne JSON API (kategorie 24 = działki, 18 = domy; ≥2 s odstępu,
   ≤20 żądań/10 min, backoff po 403). Żądania do OLX idą przez klienta z odciskiem przeglądarki (`got-scraping`,
   nagłówki i TLS jak Chrome), bo CloudFront OLX po serii żądań odrzuca zwykły `fetch` z Node z danego IP, a taki
@@ -141,8 +191,9 @@ oznaczana jako podejrzana zamiast wygrywać ranking.
 
 | Komenda | Opis |
 |---|---|
-| `pnpm dev` | Vite + emulacja Netlify Functions |
+| `pnpm dev` | Vite + API (Hono) w tym samym procesie |
 | `pnpm build` / `pnpm typecheck` / `pnpm test` | build SPA, TypeScript, vitest (PGlite w pamięci) |
+| `pnpm build:functions` | pakuje funkcje Vercela (`server/functions/*.ts`) do `api/_build/`; na Vercelu uruchamiane jako `vercel-build` |
 | `pnpm db:generate` / `pnpm db:migrate [--database-url …]` / `pnpm db:studio` | migracje Drizzle (bez flagi: `DATABASE_URL_MIGRATIONS`, potem `DATABASE_URL`) |
 | `pnpm worker [--mode incremental\|backfill\|sweep] [--sources olx,otodom] [--database-url …]` | lokalny worker; bez `--mode` tylko dokańcza zakolejkowane zadania; `--sources` wybiera portale, które dostają nowe zadania (przy trwającym przebiegu tego samego trybu dołącza je do niego), a kolejka jest zawsze opróżniana w całości |
 | `pnpm fixtures:record [olx,otodom,domiporta,adresowo,gratka,morizon,nieruchomosci_online]` | nagrywa i przycina prawdziwe odpowiedzi portali jako fixture'y testów |
@@ -156,5 +207,6 @@ oznaczana jako podejrzana zamiast wygrywać ranking.
 Patrz `.env.example`. Najważniejsze: `DATABASE_URL`, `DATABASE_URL_MIGRATIONS`, `TELEGRAM_BOT_TOKEN`,
 `TELEGRAM_CHAT_ID`, `APP_BASE_URL`, opcjonalnie `OLX_PROXY_URL`, `WORKER_SOURCES`, `APP_SECRET`
 (nagłówek `X-App-Secret` wymagany dla operacji zapisu; aplikacja pyta o nie przy pierwszym zapisie i zapamiętuje w
-przeglądarce), `SCRAPE_STEP_BUDGET_MS` (8000; na planie kredytowym Netlify można 20000) i `SCRAPE_TICK_BUDGET_MS`
-(budżet ticku harmonogramu, domyślnie tyle samo co krok — funkcje cykliczne mają ten sam limit czasu co zwykłe).
+przeglądarce), `CRON_SECRET` (sekret wywołań `GET /api/tick`; bez niego endpoint odrzuca wszystko),
+`SCRAPE_STEP_BUDGET_MS` (8000; budżet jednej porcji z UI) i `SCRAPE_TICK_BUDGET_MS` (budżet ticku harmonogramu,
+domyślnie tyle samo co krok; na Vercelu 240000).

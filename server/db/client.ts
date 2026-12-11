@@ -9,8 +9,8 @@ export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 const OPTIONAL_MODULES = { pglite: "@electric-sql/pglite", drizzlePglite: "drizzle-orm/pglite" } as const;
 
 /**
- * Loads a dev/test-only module at runtime. The lookup through a parameter keeps esbuild and
- * node-file-trace (Netlify's function packaging) from bundling PGlite's WASM into production functions.
+ * Loads a dev/test-only module at runtime. The lookup through a parameter keeps bundlers and
+ * node-file-trace (Vercel's function packaging) from pulling PGlite's WASM into production functions.
  */
 function loadOptional<T>(name: keyof typeof OPTIONAL_MODULES): Promise<T> {
   const specifier = OPTIONAL_MODULES[name];
@@ -44,8 +44,8 @@ export async function createDb(url: string = env.databaseUrl): Promise<DbHandle>
   return { db, kind: "postgres", close: () => sql.end({ timeout: 5 }) };
 }
 
-// Cached on globalThis: the Netlify dev emulator re-evaluates function bundles, and PGlite must not be
-// opened twice on the same directory within one process.
+// Cached on globalThis: the Vite dev server re-evaluates server modules when they change, and PGlite must
+// not be opened twice on the same directory within one process.
 const globalCache = globalThis as typeof globalThis & { __landFinderDb?: Promise<DbHandle> };
 
 /** Lazily opened, process-wide handle for serverless functions. */

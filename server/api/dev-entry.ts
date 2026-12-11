@@ -6,7 +6,7 @@ import { createApp } from "./app";
 // while the database handle itself lives on globalThis (see db/client.ts).
 let app: Hono | undefined;
 
-/** Entry used by the Vite dev middleware (production uses netlify/functions/api.mts). */
+/** Entry used by the Vite dev middleware (production uses server/functions/api.ts). */
 export async function handle(req: Request): Promise<Response> {
   const handle = await getDb();
   app ??= createApp({ db: handle.db, dbKind: handle.kind });
