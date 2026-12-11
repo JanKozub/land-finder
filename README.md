@@ -172,6 +172,21 @@ uruchamia migracje, więc zmiany schematu sprawdzaj najpierw lokalnie.
   przeglądarce (`shared/s7.ts`); karta pokazuje najbliższy wariant (plakietka do 150 m = „na trasie”, do 500 m =
   „w pobliżu”), popup i szczegóły — wszystkie warianty.
 
+## Okazje
+
+Po każdym zakończonym przebiegu każda działka dostaje **ocenę okazji 0–100**: cena za m² wobec mediany podobnych ofert
+w okolicy (ten sam rodzaj działki, powierzchnia od połowy do dwukrotności, promień 3 → 6 → 10 km, min. 8 ofert).
+50 = mediana, każdy procent poniżej to punkt więcej (przy medianie z promienia 6 i 10 km różnica liczy się słabiej:
+×0,75 i ×0,5); kilka punktów dodają obniżka ceny, oferta prywatna, media, MPZP/WZ,
+a odejmują czerwone flagi z opisu (udział, służebność, teren zalewowy, brak dojazdu…). Cena poniżej 30 % mediany jest
+oznaczana jako podejrzana zamiast wygrywać ranking.
+
+- **Ceny transakcyjne (RCN):** jeśli w okolicy jest co najmniej 5 sprzedaży działek pod zabudowę jednorodzinną z ostatnich
+  24 miesięcy, ocena pokazuje też porównanie z medianą cen z aktów notarialnych.
+- **Alerty na Telegramie:** osobna wiadomość 🔥 dla nowej działki budowlanej z oceną powyżej progu z ustawień (i ponownie po
+  kolejnej obniżce) oraz 📉 dla każdej obniżki ceny ulubionej oferty. Zbiorczą wiadomość „nowe oferty” można wyłączyć.
+- **W aplikacji:** odznaka na karcie, sortowanie „Najlepsze okazje”, filtr minimalnej oceny i uzasadnienie w szczegółach.
+
 ## Skrypty
 
 | Komenda | Opis |
@@ -184,6 +199,7 @@ uruchamia migracje, więc zmiany schematu sprawdzaj najpierw lokalnie.
 | `pnpm fixtures:record [olx,otodom,domiporta,adresowo,gratka,morizon,nieruchomosci_online]` | nagrywa i przycina prawdziwe odpowiedzi portali jako fixture'y testów |
 | `pnpm s7:fetch` | pobiera warianty planowanej S7 z map GDDKiA do `public/data/s7/*.geojson` |
 | `pnpm gminy:fetch` | pobiera granice gmin wokół Wieliczki z OpenStreetMap do `shared/data/gminy.json` |
+| `pnpm rcn:fetch [--database-url …]` | pobiera ceny transakcyjne działek z Rejestru Cen Nieruchomości (geoportal.gov.pl) dla obszaru z ustawień i przelicza oceny okazji; tick robi to sam raz w tygodniu |
 | `pnpm dedup:report` / `pnpm dedup:reassign [--database-url …]` | statystyki duplikatów między portalami / ponowne scalanie po zmianie reguł |
 
 ## Zmienne środowiskowe

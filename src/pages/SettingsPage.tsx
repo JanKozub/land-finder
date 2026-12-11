@@ -235,6 +235,19 @@ export function SettingsPage() {
           <Field label="Max zł/m²"><Input value={f.alert.maxPricePerM2 ?? ""} onChange={(e) => set((s) => (s.alert.maxPricePerM2 = numOrNull(e.target.value)))} placeholder="bez limitu" /></Field>
         </div>
         <div className="mt-3"><Switch checked={f.alert.privateOnly} onChange={(v) => set((s) => (s.alert.privateOnly = v))} label="Tylko oferty prywatne" /></div>
+        <div className="mt-4 border-t border-slate-200 pt-3">
+          <div className="grid gap-3 md:grid-cols-4">
+            <Field label="Okazje"><div className="pt-2"><Switch checked={f.alert.deals.enabled} onChange={(v) => set((s) => (s.alert.deals.enabled = v))} label="osobny alert od razu" /></div></Field>
+            <Field label="Min. ocena okazji (1–100)"><Input type="number" min={1} max={100} value={f.alert.deals.minScore} onChange={(e) => set((s) => (s.alert.deals.minScore = Number(e.target.value)))} /></Field>
+            <Field label="Obniżka ceny od (%)"><Input type="number" min={1} max={90} value={f.alert.deals.priceDropPct} onChange={(e) => set((s) => (s.alert.deals.priceDropPct = Number(e.target.value)))} /></Field>
+            <Field label="Nowe oferty"><div className="pt-2"><Switch checked={f.alert.digest} onChange={(v) => set((s) => (s.alert.digest = v))} label="zbiorcza wiadomość" /></div></Field>
+          </div>
+          <p className="mt-2 text-xs text-slate-500">
+            Okazja to działka budowlana spełniająca powyższe kryteria, której cena za m² jest wyraźnie niższa od mediany podobnych ofert w okolicy
+            (ocena 50 = mediana, 70 ≈ 20 % taniej). Alert przychodzi dla nowych ofert i ponownie po kolejnej obniżce; obniżki cen ulubionych ofert są
+            zgłaszane zawsze.
+          </p>
+        </div>
       </Card>
 
       {issues.length > 0 && (

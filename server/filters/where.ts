@@ -38,6 +38,7 @@ export function propertyWhere(f: Filters, center: Center, now: Date = new Date()
   if (f.ignored === "only") conds.push(eq(properties.ignored, true));
   if (f.favorites === "only") conds.push(eq(properties.favorite, true));
   if (f.active === "only") conds.push(eq(properties.isActive, true));
+  if (f.dealScoreMin !== null) conds.push(gte(properties.dealScore, f.dealScoreMin));
   return conds.length ? and(...conds) : undefined;
 }
 

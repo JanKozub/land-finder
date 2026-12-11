@@ -7,6 +7,8 @@ import { latestRunByMode, openJobsExist } from "../db/queries/jobs";
 import { ensureSettings } from "../db/queries/settings";
 import { createLogger, type Logger } from "../logger";
 import type { Notifier } from "../notify/types";
+import { rescoreDeals } from "../deals/rescore";
+import { syncRcn, type RcnSyncResult } from "../rcn/sync";
 import type { AdapterRegistry } from "../sources";
 import { startRun } from "./plans";
 import { runWorker, type WorkerSummary } from "./worker";
@@ -15,6 +17,8 @@ export interface TickResult {
   skipped: "disabled" | "inactive_hours" | null;
   started: string[];
   summary: WorkerSummary | null;
+  /** Weekly download of land sale prices, done with whatever budget the worker left. */
+  rcn?: RcnSyncResult | null;
 }
 
 export function isWithinActiveHours(now: Date, from: number, to: number, tz = "Europe/Warsaw"): boolean {
@@ -32,6 +36,8 @@ export interface TickOptions {
   adapters?: AdapterRegistry;
   notifiers?: Notifier[];
   sources?: Source[] | null;
+  /** `false` skips the sale-price download (tests); an object swaps the HTTP fetch. */
+  rcn?: false | { fetchPage?: (url: string) => Promise<string> };
 }
 
 /**
@@ -77,6 +83,21 @@ export async function runScheduledTick(opts: TickOptions): Promise<TickResult> {
     notifiers: opts.notifiers,
     sources: opts.sources,
   });
-  log.info("tick finished", { started, summary });
-  return { skipped: null, started, summary };
+  let rcn: RcnSyncResult | null = null;
+  if (opts.rcn !== false) {
+    try {
+      rcn = await syncRcn(opts.db, {
+        area: settings.area,
+        now,
+        remainingMs: () => opts.budgetMs - (now().getTime() - t.getTime()),
+        fetchPage: opts.rcn?.fetchPage,
+        log,
+      });
+      if (rcn.status === "done") await rescoreDeals(opts.db, { now: now(), minDropPct: settings.alert.deals.priceDropPct });
+    } catch (err) {
+      log.warn("rcn sync failed", { error: err instanceof Error ? err.message : String(err) });
+    }
+  }
+  log.info("tick finished", { started, summary, rcn });
+  return { skipped: null, started, summary, rcn };
 }

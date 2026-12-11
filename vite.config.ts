@@ -44,5 +44,7 @@ export default defineConfig(({ mode }) => ({
     environment: "node",
     include: ["server/**/*.test.ts", "shared/**/*.test.ts", "tests/**/*.test.ts"],
     testTimeout: 30_000,
+    // DB tests boot an in-memory Postgres and apply every migration in beforeAll; on a busy machine 10 s is not enough.
+    hookTimeout: 60_000,
   },
 }));

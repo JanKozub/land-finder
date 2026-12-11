@@ -38,6 +38,8 @@ export function propertyToDto(row: PropertyRow): PropertyDto {
     ignored: row.ignored,
     favorite: row.favorite,
     note: row.note,
+    dealScore: row.dealScore,
+    deal: row.deal,
   };
 }
 

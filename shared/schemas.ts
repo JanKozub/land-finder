@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { AreaSchema, areaCenter, areaCoveringRadiusKm, areaFromCenter, type Area } from "./area";
 import { KINDS, SOURCES, snapOtodomRadius, type Kind } from "./constants";
+import type { DealBreakdown } from "./deals";
 
 const DEFAULT_AREA: Area = areaFromCenter(49.9873, 20.0646, 15);
 /** Covering circle of the default rectangle; the default portal radii follow it, as deriveSettingsFromArea does on save. */
@@ -22,6 +23,8 @@ export const PortalSettingsSchema = z.object({
 export type PortalSettings = z.infer<typeof PortalSettingsSchema>;
 
 const portalDefault = (location: string, radiusKm = DEFAULT_RADIUS_KM): PortalSettings => ({ enabled: true, location, radiusKm });
+
+const DEFAULT_DEAL_ALERT = { enabled: true, minScore: 70, priceDropPct: 5 };
 
 export const SettingsSchema = z.object({
   /** The search rectangle; `center` and `radiusKm` are derived from it (kept for filters, the map and notifications). */
@@ -67,6 +70,17 @@ export const SettingsSchema = z.object({
     minArea: z.number().positive().nullable(),
     maxPricePerM2: z.number().positive().nullable(),
     privateOnly: z.boolean(),
+    /** The regular "new offers" digest; switched off, only deal and price-drop alerts are sent. */
+    digest: z.boolean().default(true),
+    deals: z
+      .object({
+        enabled: z.boolean().default(true),
+        /** Deal score (0–100) from which a building plot is announced at once. */
+        minScore: z.number().int().min(1).max(100).default(DEFAULT_DEAL_ALERT.minScore),
+        /** A price cut of at least this many percent counts as news. */
+        priceDropPct: z.number().min(1).max(90).default(DEFAULT_DEAL_ALERT.priceDropPct),
+      })
+      .default(DEFAULT_DEAL_ALERT),
   }),
 });
 export type Settings = z.infer<typeof SettingsSchema>;
@@ -100,7 +114,7 @@ export const DEFAULT_SETTINGS: Settings = {
   domiporta: portalDefault("malopolskie/wieliczka"),
   adresowo: portalDefault("powiat-wielicki", 0),
   autoScrape: { enabled: false, intervalMin: 60, activeHours: { from: 6, to: 23 }, sweepEveryDays: 1 },
-  alert: { enabled: true, kinds: ["plot", "house"], maxPrice: null, minArea: null, maxPricePerM2: null, privateOnly: false },
+  alert: { enabled: true, kinds: ["plot", "house"], maxPrice: null, minArea: null, maxPricePerM2: null, privateOnly: false, digest: true, deals: DEFAULT_DEAL_ALERT },
 };
 
 export const FilterSchema = z.object({
@@ -120,6 +134,8 @@ export const FilterSchema = z.object({
   /** "only" narrows the view to favorites. */
   favorites: z.enum(["all", "only"]).default("all"),
   active: z.enum(["only", "include"]).default("only"),
+  /** Keeps only offers with at least this deal score (unscored ones drop out). */
+  dealScoreMin: z.number().min(0).max(100).nullable().default(null),
 });
 export type Filters = z.infer<typeof FilterSchema>;
 
@@ -148,6 +164,7 @@ export function parseFilterQuery(q: Record<string, string | undefined>): Filters
     ignored: q.ignored,
     favorites: q.favorites,
     active: q.active,
+    dealScoreMin: num(q.dealScoreMin),
   };
   const cleaned = Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== undefined));
   return parseLeniently(FilterSchema, cleaned);
@@ -203,6 +220,9 @@ export interface PropertyDto {
   ignored: boolean;
   favorite: boolean;
   note: string | null;
+  /** 0–100; null when the offer cannot be compared (not a plot, no price/area/location, too few comparables). */
+  dealScore: number | null;
+  deal: DealBreakdown | null;
 }
 
 export interface ListingDto {

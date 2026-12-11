@@ -4,7 +4,7 @@ import type { S7Proximity } from "@shared/s7";
 import { Button, Select } from "../ui";
 import { PropertyCard } from "./PropertyCard";
 
-export type SortKey = "newest" | "price_asc" | "price_desc" | "area_desc" | "ppm2_asc" | "distance";
+export type SortKey = "newest" | "deal_desc" | "price_asc" | "price_desc" | "area_desc" | "ppm2_asc" | "distance";
 
 export function sortItems(items: PropertyDto[], sort: SortKey, distance: (p: PropertyDto) => number | null): PropertyDto[] {
   const nullsLast = (a: number | null, b: number | null, dir: 1 | -1) => {
@@ -15,6 +15,8 @@ export function sortItems(items: PropertyDto[], sort: SortKey, distance: (p: Pro
   };
   const sorted = items.slice();
   switch (sort) {
+    case "deal_desc":
+      return sorted.sort((a, b) => nullsLast(a.dealScore, b.dealScore, -1));
     case "price_asc":
       return sorted.sort((a, b) => nullsLast(a.price, b.price, 1));
     case "price_desc":
@@ -72,6 +74,7 @@ export function ListPanel({
         </span>
         <Select className="ml-auto h-8 w-auto text-xs" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>
           <option value="newest">Najnowsze</option>
+          <option value="deal_desc">Najlepsze okazje</option>
           <option value="price_asc">Cena rosnąco</option>
           <option value="price_desc">Cena malejąco</option>
           <option value="ppm2_asc">zł/m² rosnąco</option>

@@ -35,7 +35,7 @@ beforeAll(async () => {
 afterAll(async () => handle.close());
 
 const adapters = { olx: fakeAdapter("olx", { plot: [makeListing({ source: "olx", sourceId: "TICK1" })], house: [] }) };
-const tick = () => runScheduledTick({ db: handle.db, budgetMs: 60_000, now, log: silentLogger, adapters, notifiers: [], sources: ["olx"] });
+const tick = () => runScheduledTick({ db: handle.db, budgetMs: 60_000, now, log: silentLogger, adapters, notifiers: [], sources: ["olx"], rcn: false });
 
 describe("scheduled tick", () => {
   it("knows the active hours in Warsaw time, including windows past midnight", () => {

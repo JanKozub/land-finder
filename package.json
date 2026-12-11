@@ -23,6 +23,7 @@
     "fixtures:record": "tsx scripts/record-fixture.ts",
     "s7:fetch": "tsx scripts/fetch-s7-variants.ts",
     "gminy:fetch": "tsx scripts/fetch-gminy.ts",
+    "rcn:fetch": "tsx scripts/fetch-rcn.ts",
     "dedup:report": "tsx scripts/dedup.ts report",
     "dedup:reassign": "tsx scripts/dedup.ts reassign"
   },
