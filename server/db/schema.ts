@@ -18,6 +18,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 import type { Kind, Source } from "../../shared/constants";
+import type { DealBreakdown, DealTextHints, PlotBucket } from "../../shared/deals";
 import type { LocationPrecision, PropertyLink, RunStats, ScrapeMode, Settings } from "../../shared/schemas";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: "date" });
@@ -75,6 +76,14 @@ export const properties = pgTable(
     favoriteAt: ts("favorite_at"),
     note: text("note"),
     notifiedAt: ts("notified_at"),
+    /** 0–100, how good the asking price is against comparable offers nearby; null when it cannot be judged. */
+    dealScore: real("deal_score"),
+    deal: jsonb("deal").$type<DealBreakdown>(),
+    /** Fingerprint of `deal`, so a rescoring pass can tell what changed without reading the breakdown back. */
+    dealHash: text("deal_hash"),
+    /** Last deal / price-drop alert sent for this property and the price it was sent at. */
+    dealAlertedAt: ts("deal_alerted_at"),
+    dealAlertedPrice: integer("deal_alerted_price"),
     manual: boolean("manual").notNull().default(false),
     createdAt: ts("created_at").notNull().defaultNow(),
     updatedAt: ts("updated_at").notNull().defaultNow(),
@@ -86,6 +95,7 @@ export const properties = pgTable(
     index("properties_kind_idx").on(t.kind),
     index("properties_lat_lon_idx").on(t.lat, t.lon),
     index("properties_first_seen_idx").on(t.firstSeenAt),
+    index("properties_deal_score_idx").on(t.dealScore).where(sql`${t.dealScore} IS NOT NULL`),
     index("properties_unnotified_idx")
       .on(t.id)
       .where(sql`${t.notifiedAt} IS NULL AND NOT ${t.hidden}`),
@@ -134,6 +144,8 @@ export const listings = pgTable(
     ignored: boolean("ignored").notNull().default(false),
     ignoredAt: ts("ignored_at"),
     enrichedAt: ts("enriched_at"),
+    /** Hints and red flags found in the title and description, cached with a hash of that text (see rescore.ts). */
+    dealHints: jsonb("deal_hints").$type<DealTextHints>(),
     enrichAttempts: smallint("enrich_attempts").notNull().default(0),
     createdAt: ts("created_at").notNull().defaultNow(),
     updatedAt: ts("updated_at").notNull().defaultNow(),
@@ -241,6 +253,52 @@ export const priceHistory = pgTable(
   },
   (t) => [index("price_history_listing_idx").on(t.listingId, t.observedAt)],
 );
+
+/** Parcels of notarial land sales from the public register of transaction prices (RCN); the deal score's reality check. */
+export const rcnParcels = pgTable(
+  "rcn_parcels",
+  {
+    transactionId: text("transaction_id").notNull(),
+    parcelId: text("parcel_id").notNull(),
+    soldAt: ts("sold_at").notNull(),
+    transactionType: text("transaction_type").notNull().default(""),
+    /** Gross price of the whole transaction (it may cover several parcels). */
+    price: doublePrecision("price").notNull(),
+    share: text("share").notNull().default(""),
+    propertyAreaM2: real("property_area_m2"),
+    parcelAreaM2: real("parcel_area_m2"),
+    landUse: text("land_use"),
+    zoning: text("zoning"),
+    teryt: text("teryt"),
+    lat: doublePrecision("lat").notNull(),
+    lon: doublePrecision("lon").notNull(),
+    fetchedAt: ts("fetched_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.transactionId, t.parcelId] }), index("rcn_parcels_sold_at_idx").on(t.soldAt)],
+);
+
+/** Usable land sales folded from `rcn_parcels` after each download: the compact set the deal score reads. */
+export const rcnSales = pgTable("rcn_sales", {
+  id: text("id").primaryKey(),
+  soldAt: ts("sold_at").notNull(),
+  price: doublePrecision("price").notNull(),
+  areaM2: real("area_m2").notNull(),
+  ppm2: real("ppm2").notNull(),
+  bucket: text("bucket").$type<PlotBucket>().notNull(),
+  lat: doublePrecision("lat").notNull(),
+  lon: doublePrecision("lon").notNull(),
+  parcels: integer("parcels").notNull().default(1),
+});
+
+/** Single row (id 1): where the paged RCN download stands, so a short invocation can resume it. */
+export const rcnSync = pgTable("rcn_sync", {
+  id: integer("id").primaryKey(),
+  /** The search rectangle the download covers; a different one restarts it. */
+  areaKey: text("area_key").notNull().default(""),
+  cursor: integer("cursor").notNull().default(0),
+  startedAt: ts("started_at"),
+  finishedAt: ts("finished_at"),
+});
 
 export type ListingRow = typeof listings.$inferSelect;
 export type NewListingRow = typeof listings.$inferInsert;

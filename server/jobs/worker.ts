@@ -25,7 +25,8 @@ import { createFetchClient, type FetchClient } from "../http/fetch-client";
 import { createSourceHttp } from "../http/rate-limiter";
 import { createLogger, type Logger } from "../logger";
 import { defaultNotifiers } from "../notify";
-import { notifyNewProperties } from "../notify/run-notifications";
+import { rescoreDeals } from "../deals/rescore";
+import { notifyDeals, notifyNewProperties } from "../notify/run-notifications";
 import type { Notifier } from "../notify/types";
 import { adapters as defaultAdapters, type AdapterRegistry } from "../sources";
 import type { SourceContext } from "../sources/types";
@@ -64,6 +65,10 @@ export interface WorkerSummary {
 }
 
 const MIN_LOOP_MS = 2000;
+/** Rescoring reads every plot and may rewrite many rows; with less budget left it waits for the next finished run. */
+const RESCORE_MIN_BUDGET_MS = 1500;
+/** A finished run that moved none of these counters cannot have changed any score. */
+const RESCORE_STATS = ["newListings", "updatedListings", "newProperties", "deactivated", "enriched"] as const;
 /** Jobs run concurrently per invocation, at most one per portal. */
 const MAX_PARALLEL_JOBS = 7;
 
@@ -223,16 +228,33 @@ export async function runWorker(opts: WorkerOptions): Promise<WorkerSummary> {
     const finalized = await finalizeFinishedRuns(opts.db, now());
     summary.finalizedRuns = finalized.map((r) => r.id);
     if (finalized.length) {
-      const notifiers = opts.notifiers ?? defaultNotifiers();
-      const res = await notifyNewProperties(opts.db, {
+      // Scores first, so the alerts below see this run's offers. With the budget spent the pass is skipped:
+      // it is idempotent and the next finished run catches up.
+      const changed = finalized.some((r) => RESCORE_STATS.some((k) => (r.stats[k] ?? 0) > 0));
+      if (!changed) {
+        log.debug("deal rescoring skipped: nothing changed");
+      } else if (remainingMs() >= RESCORE_MIN_BUDGET_MS) {
+        try {
+          const scored = await rescoreDeals(opts.db, { now: now(), minDropPct: settings.alert.deals.priceDropPct });
+          log.info("deals rescored", { ...scored });
+        } catch (err) {
+          log.error("deal rescoring failed", { error: err instanceof Error ? err.message : String(err) });
+        }
+      } else {
+        log.warn("deal rescoring skipped: budget spent");
+      }
+      const notifyOpts = {
         settings,
-        notifiers,
+        notifiers: opts.notifiers ?? defaultNotifiers(),
         appBaseUrl: opts.appBaseUrl ?? env.appBaseUrl,
         runId: finalized[finalized.length - 1]!.id,
         now: now(),
         log,
-      });
-      summary.notified = res.notified;
+      };
+      // Deal alerts go out before the digest and mark their offers notified, so nothing is announced twice.
+      const deals = await notifyDeals(opts.db, notifyOpts);
+      const res = await notifyNewProperties(opts.db, notifyOpts);
+      summary.notified = deals.notified + res.notified;
     }
   } finally {
     await releaseLease(opts.db, holder, now());

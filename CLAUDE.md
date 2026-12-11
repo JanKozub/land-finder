@@ -16,6 +16,10 @@
   registered in `server/sources/index.ts`; portal settings use `PortalSettingsSchema` (location token + radius) with
   per-portal hints in `src/i18n/pl.ts`. Pure parsers get fixture tests; record/trim fixtures with
   `pnpm fixtures:record <portal>` (`scripts/lib/trim-fixtures.ts`), never commit full pages.
+- Deals: scoring is pure code in `server/deals/` (`score.ts`, `flags.ts`), run over all plots by `rescore.ts` after every
+  finished run; vocabulary and Polish labels live in `shared/deals.ts`. Scores compare asking prices within one land
+  type ("bucket"); alerts go out only for `ALERT_BUCKETS` (building plots). Real sale prices come from the public RCN
+  register (`server/rcn/`, WFS queried in EPSG:2180 northing-first, ≥1.5 s between pages; `pnpm rcn:fetch`, weekly in the tick).
 - Tests: vitest; parsers use fixtures in `tests/fixtures`; DB/API tests use PGlite in memory (`tests/helpers/pglite-db.ts`).
   Run `pnpm typecheck && pnpm test` before finishing a change.
 - Deploys: production deploys cost Netlify credits — prefer deploy previews; never enable auto-merge or deploy

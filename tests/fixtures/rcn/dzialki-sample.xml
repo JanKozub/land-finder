@@ -1,0 +1,322 @@
+<?xml version='1.0' encoding="UTF-8" ?>
+<wfs:FeatureCollection
+   xmlns:ms="http://mapserver.gis.umn.edu/mapserver"
+   xmlns:gml="http://www.opengis.net/gml/3.2"
+   xmlns:wfs="http://www.opengis.net/wfs/2.0"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="http://mapserver.gis.umn.edu/mapserver https://mapy.geoportal.gov.pl/wss/service/rcn?SERVICE=WFS&amp;VERSION=2.0.0&amp;REQUEST=DescribeFeatureType&amp;TYPENAME=ms:dzialki&amp;OUTPUTFORMAT=application%2Fgml%2Bxml%3B%20version%3D3.2 http://www.opengis.net/wfs/2.0 http://schemas.opengis.net/wfs/2.0/wfs.xsd http://www.opengis.net/gml/3.2 http://schemas.opengis.net/gml/3.2.1/gml.xsd"
+   timeStamp="2026-12-11T22:16:28" numberMatched="unknown" numberReturned="1000"
+   next="https://mapy.geoportal.gov.pl/wss/service/rcn?SERVICE=WFS&amp;REQUEST=GetFeature&amp;VERSION=2.0.0&amp;TYPENAMES=ms%3Adzialki&amp;COUNT=1000&amp;FILTER=%3Cfes%3AFilter%20xmlns%3Afes%3D%22http%3A%2F%2Fwww.opengis.net%2Ffes%2F2.0%22%20xmlns%3Agml%3D%22http%3A%2F%2Fwww.opengis.net%2Fgml%2F3.2%22%3E%3Cfes%3AAnd%3E%3Cfes%3ABBOX%3E%3Cfes%3AValueReference%3EGEOMETRIA%3C%2Ffes%3AValueReference%3E%3Cgml%3AEnvelope%20srsName%3D%22urn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A2180%22%3E%3Cgml%3AlowerCorner%3E225000%20570000%3C%2Fgml%3AlowerCorner%3E%3Cgml%3AupperCorner%3E240000%20590000%3C%2Fgml%3AupperCorner%3E%3C%2Fgml%3AEnvelope%3E%3C%2Ffes%3ABBOX%3E%3Cfes%3APropertyIsEqualTo%3E%3Cfes%3AValueReference%3ENIER_RODZAJ%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3EnieruchomoscGruntowaNiezabudowana%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsEqualTo%3E%3Cfes%3APropertyIsGreaterThanOrEqualTo%3E%3Cfes%3AValueReference%3EDOK_DATA%3C%2Ffes%3AValueReference%3E%3Cfes%3ALiteral%3E2024-12-01%3C%2Ffes%3ALiteral%3E%3C%2Ffes%3APropertyIsGreaterThanOrEqualTo%3E%3C%2Ffes%3AAnd%3E%3C%2Ffes%3AFilter%3E&amp;STARTINDEX=1000">
+      <wfs:boundedBy>
+      	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::2180">
+      		<gml:lowerCorner>225017.609296 570170.333507</gml:lowerCorner>
+      		<gml:upperCorner>240077.765372 590028.724003</gml:upperCorner>
+      	</gml:Envelope>
+      </wfs:boundedBy>
+    <wfs:member>
+      <ms:dzialki gml:id="dzialki.47407365">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::2180">
+        		<gml:lowerCorner>232021.367857 577702.702369</gml:lowerCorner>
+        		<gml:upperCorner>232061.370299 577754.613784</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:GEOMETRIA>
+          <gml:Polygon gml:id="dzialki.47407365.1" srsName="urn:ogc:def:crs:EPSG::2180">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">232048.280336 577725.699380 232061.370299 577718.711135 232054.364026 577702.702369 232021.367857 577717.130976 232025.052505 577733.048568 232033.636941 577754.613784 232056.138383 577744.774624 232048.280336 577725.699380 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:GEOMETRIA>
+        <ms:gid>47407365</ms:gid>
+        <ms:SERWIS_RCN></ms:SERWIS_RCN>
+        <ms:TERYT>1219</ms:TERYT>
+        <ms:TRAN_PRZESTRZEN_NAZW>PL.PZGiK.9112.RCN</ms:TRAN_PRZESTRZEN_NAZW>
+        <ms:TRAN_LOKALNY_ID_IIP>5b56152f-64b8-4c3a-be89-e513dedd8beb</ms:TRAN_LOKALNY_ID_IIP>
+        <ms:TRAN_WERSJA_ID gml:id="dzialki.47407365.TRAN_WERSJA_ID"><gml:timePosition>2025-10-17T08:24:58Z</gml:timePosition></ms:TRAN_WERSJA_ID>
+        <ms:TRAN_OZNACZENIE_TRANS>48307</ms:TRAN_OZNACZENIE_TRANS>
+        <ms:TRAN_RODZAJ_TRANS>wolnyRynek</ms:TRAN_RODZAJ_TRANS>
+        <ms:TRAN_RODZAJ_RYNKU></ms:TRAN_RODZAJ_RYNKU>
+        <ms:TRAN_SPRZEDAJACY>osobaPrawna</ms:TRAN_SPRZEDAJACY>
+        <ms:TRAN_KUPUJACY>osobaFizyczna</ms:TRAN_KUPUJACY>
+        <ms:TRAN_CENA_BRUTTO>280000</ms:TRAN_CENA_BRUTTO>
+        <ms:TRAN_VAT></ms:TRAN_VAT>
+        <ms:DOK_OZNACZENIE></ms:DOK_OZNACZENIE>
+        <ms:DOK_DATA gml:id="dzialki.47407365.DOK_DATA"><gml:timePosition>2025-09-24</gml:timePosition></ms:DOK_DATA>
+        <ms:DOK_TWORCA></ms:DOK_TWORCA>
+        <ms:NIER_RODZAJ>nieruchomoscGruntowaNiezabudowana</ms:NIER_RODZAJ>
+        <ms:NIER_PRAWO>wlasnoscNieruchomosciGruntowej</ms:NIER_PRAWO>
+        <ms:NIER_UDZIAL>1/1</ms:NIER_UDZIAL>
+        <ms:NIER_POW_GRUNTU></ms:NIER_POW_GRUNTU>
+        <ms:NIER_OPIS></ms:NIER_OPIS>
+        <ms:NIER_CENA_BRUTTO></ms:NIER_CENA_BRUTTO>
+        <ms:NIER_VAT></ms:NIER_VAT>
+        <ms:DZI_ID_DZIALKI>121905_5.0018.250/2</ms:DZI_ID_DZIALKI>
+        <ms:DZI_NR_DZIALKI>250/2</ms:DZI_NR_DZIALKI>
+        <ms:DZI_PRZEZN_WMPZP>budownictwoMieszkanioweJednorodzinne</ms:DZI_PRZEZN_WMPZP>
+        <ms:DZI_POW_EWID>1200</ms:DZI_POW_EWID>
+        <ms:DZI_SPOSOB_UZYT>gruntyRolne</ms:DZI_SPOSOB_UZYT>
+        <ms:DZI_CENA_BRUTTO></ms:DZI_CENA_BRUTTO>
+        <ms:DZI_VAT></ms:DZI_VAT>
+        <ms:DZI_INFO></ms:DZI_INFO>
+        <ms:DZI_ADRES></ms:DZI_ADRES>
+      </ms:dzialki>
+    </wfs:member>
+<wfs:member>
+      <ms:dzialki gml:id="dzialki.47434126">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::2180">
+        		<gml:lowerCorner>235725.516081 574169.199495</gml:lowerCorner>
+        		<gml:upperCorner>235792.902974 574304.325602</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:GEOMETRIA>
+          <gml:Polygon gml:id="dzialki.47434126.1" srsName="urn:ogc:def:crs:EPSG::2180">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">235786.350003 574304.325602 235792.902974 574298.891714 235782.043141 574174.674096 235775.538376 574169.199495 235730.752252 574173.026463 235725.516081 574179.474864 235738.680273 574285.185597 235745.100743 574292.741922 235786.350003 574304.325602 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:GEOMETRIA>
+        <ms:gid>47434126</ms:gid>
+        <ms:SERWIS_RCN></ms:SERWIS_RCN>
+        <ms:TERYT>1219</ms:TERYT>
+        <ms:TRAN_PRZESTRZEN_NAZW>PL.PZGiK.9112.RCN</ms:TRAN_PRZESTRZEN_NAZW>
+        <ms:TRAN_LOKALNY_ID_IIP>f6beaced-fe31-4432-81de-7f2074507d94</ms:TRAN_LOKALNY_ID_IIP>
+        <ms:TRAN_WERSJA_ID gml:id="dzialki.47434126.TRAN_WERSJA_ID"><gml:timePosition>2025-12-30T14:55:59Z</gml:timePosition></ms:TRAN_WERSJA_ID>
+        <ms:TRAN_OZNACZENIE_TRANS>49004</ms:TRAN_OZNACZENIE_TRANS>
+        <ms:TRAN_RODZAJ_TRANS>wolnyRynek</ms:TRAN_RODZAJ_TRANS>
+        <ms:TRAN_RODZAJ_RYNKU></ms:TRAN_RODZAJ_RYNKU>
+        <ms:TRAN_SPRZEDAJACY>osobaPrawna</ms:TRAN_SPRZEDAJACY>
+        <ms:TRAN_KUPUJACY>osobaPrawna</ms:TRAN_KUPUJACY>
+        <ms:TRAN_CENA_BRUTTO>4477200</ms:TRAN_CENA_BRUTTO>
+        <ms:TRAN_VAT>837200</ms:TRAN_VAT>
+        <ms:DOK_OZNACZENIE></ms:DOK_OZNACZENIE>
+        <ms:DOK_DATA gml:id="dzialki.47434126.DOK_DATA"><gml:timePosition>2025-12-22</gml:timePosition></ms:DOK_DATA>
+        <ms:DOK_TWORCA></ms:DOK_TWORCA>
+        <ms:NIER_RODZAJ>nieruchomoscGruntowaNiezabudowana</ms:NIER_RODZAJ>
+        <ms:NIER_PRAWO>wlasnoscNieruchomosciGruntowej</ms:NIER_PRAWO>
+        <ms:NIER_UDZIAL>1/1</ms:NIER_UDZIAL>
+        <ms:NIER_POW_GRUNTU></ms:NIER_POW_GRUNTU>
+        <ms:NIER_OPIS></ms:NIER_OPIS>
+        <ms:NIER_CENA_BRUTTO>3813000</ms:NIER_CENA_BRUTTO>
+        <ms:NIER_VAT>713000</ms:NIER_VAT>
+        <ms:DZI_ID_DZIALKI>121905_4.0001.259/117</ms:DZI_ID_DZIALKI>
+        <ms:DZI_NR_DZIALKI>259/117</ms:DZI_NR_DZIALKI>
+        <ms:DZI_PRZEZN_WMPZP>budownictwoMieszkanioweJednorodzinne;terenSportuIRekreacji</ms:DZI_PRZEZN_WMPZP>
+        <ms:DZI_POW_EWID>6938</ms:DZI_POW_EWID>
+        <ms:DZI_SPOSOB_UZYT>gruntyRolne</ms:DZI_SPOSOB_UZYT>
+        <ms:DZI_CENA_BRUTTO></ms:DZI_CENA_BRUTTO>
+        <ms:DZI_VAT></ms:DZI_VAT>
+        <ms:DZI_INFO></ms:DZI_INFO>
+        <ms:DZI_ADRES></ms:DZI_ADRES>
+      </ms:dzialki>
+    </wfs:member>
+<wfs:member>
+      <ms:dzialki gml:id="dzialki.47380743">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::2180">
+        		<gml:lowerCorner>235714.792639 574173.026463</gml:lowerCorner>
+        		<gml:upperCorner>235739.556828 574294.379262</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:GEOMETRIA>
+          <gml:Polygon gml:id="dzialki.47380743.1" srsName="urn:ogc:def:crs:EPSG::2180">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">235729.108643 574294.379262 235739.556828 574293.290071 235738.680273 574285.185597 235725.516081 574179.474864 235730.752252 574173.026463 235714.792639 574174.383005 235720.467818 574222.858749 235726.221461 574266.043761 235729.108643 574294.379262 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:GEOMETRIA>
+        <ms:gid>47380743</ms:gid>
+        <ms:SERWIS_RCN></ms:SERWIS_RCN>
+        <ms:TERYT>1219</ms:TERYT>
+        <ms:TRAN_PRZESTRZEN_NAZW>PL.PZGiK.9112.RCN</ms:TRAN_PRZESTRZEN_NAZW>
+        <ms:TRAN_LOKALNY_ID_IIP>f6beaced-fe31-4432-81de-7f2074507d94</ms:TRAN_LOKALNY_ID_IIP>
+        <ms:TRAN_WERSJA_ID gml:id="dzialki.47380743.TRAN_WERSJA_ID"><gml:timePosition>2025-12-30T14:55:59Z</gml:timePosition></ms:TRAN_WERSJA_ID>
+        <ms:TRAN_OZNACZENIE_TRANS>49004</ms:TRAN_OZNACZENIE_TRANS>
+        <ms:TRAN_RODZAJ_TRANS>wolnyRynek</ms:TRAN_RODZAJ_TRANS>
+        <ms:TRAN_RODZAJ_RYNKU></ms:TRAN_RODZAJ_RYNKU>
+        <ms:TRAN_SPRZEDAJACY>osobaPrawna</ms:TRAN_SPRZEDAJACY>
+        <ms:TRAN_KUPUJACY>osobaPrawna</ms:TRAN_KUPUJACY>
+        <ms:TRAN_CENA_BRUTTO>4477200</ms:TRAN_CENA_BRUTTO>
+        <ms:TRAN_VAT>837200</ms:TRAN_VAT>
+        <ms:DOK_OZNACZENIE></ms:DOK_OZNACZENIE>
+        <ms:DOK_DATA gml:id="dzialki.47380743.DOK_DATA"><gml:timePosition>2025-12-22</gml:timePosition></ms:DOK_DATA>
+        <ms:DOK_TWORCA></ms:DOK_TWORCA>
+        <ms:NIER_RODZAJ>nieruchomoscGruntowaNiezabudowana</ms:NIER_RODZAJ>
+        <ms:NIER_PRAWO>wlasnoscNieruchomosciGruntowej</ms:NIER_PRAWO>
+        <ms:NIER_UDZIAL>1/1</ms:NIER_UDZIAL>
+        <ms:NIER_POW_GRUNTU></ms:NIER_POW_GRUNTU>
+        <ms:NIER_OPIS></ms:NIER_OPIS>
+        <ms:NIER_CENA_BRUTTO>664200</ms:NIER_CENA_BRUTTO>
+        <ms:NIER_VAT>124200</ms:NIER_VAT>
+        <ms:DZI_ID_DZIALKI>121905_4.0001.259/131</ms:DZI_ID_DZIALKI>
+        <ms:DZI_NR_DZIALKI>259/131</ms:DZI_NR_DZIALKI>
+        <ms:DZI_PRZEZN_WMPZP>budownictwoMieszkanioweWielorodzinne;terenSportuIRekreacji</ms:DZI_PRZEZN_WMPZP>
+        <ms:DZI_POW_EWID>1251</ms:DZI_POW_EWID>
+        <ms:DZI_SPOSOB_UZYT>gruntyRolne</ms:DZI_SPOSOB_UZYT>
+        <ms:DZI_CENA_BRUTTO></ms:DZI_CENA_BRUTTO>
+        <ms:DZI_VAT></ms:DZI_VAT>
+        <ms:DZI_INFO></ms:DZI_INFO>
+        <ms:DZI_ADRES></ms:DZI_ADRES>
+      </ms:dzialki>
+    </wfs:member>
+<wfs:member>
+      <ms:dzialki gml:id="dzialki.47433185">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::2180">
+        		<gml:lowerCorner>237569.490331 575548.776189</gml:lowerCorner>
+        		<gml:upperCorner>237660.094067 575576.809139</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:GEOMETRIA>
+          <gml:Polygon gml:id="dzialki.47433185.1" srsName="urn:ogc:def:crs:EPSG::2180">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">237634.779048 575560.287970 237660.094067 575553.612354 237658.874984 575548.776189 237640.230981 575553.683769 237633.510013 575555.453141 237614.374613 575560.303880 237585.100809 575567.735218 237569.490331 575571.681874 237571.786930 575576.809139 237586.329882 575572.571116 237634.779048 575560.287970 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:GEOMETRIA>
+        <ms:gid>47433185</ms:gid>
+        <ms:SERWIS_RCN></ms:SERWIS_RCN>
+        <ms:TERYT>1219</ms:TERYT>
+        <ms:TRAN_PRZESTRZEN_NAZW>PL.PZGiK.9112.RCN</ms:TRAN_PRZESTRZEN_NAZW>
+        <ms:TRAN_LOKALNY_ID_IIP>ac323cd1-1259-4e47-82a1-13bacf8622fd</ms:TRAN_LOKALNY_ID_IIP>
+        <ms:TRAN_WERSJA_ID gml:id="dzialki.47433185.TRAN_WERSJA_ID"><gml:timePosition>2024-12-16T11:15:27Z</gml:timePosition></ms:TRAN_WERSJA_ID>
+        <ms:TRAN_OZNACZENIE_TRANS>45592</ms:TRAN_OZNACZENIE_TRANS>
+        <ms:TRAN_RODZAJ_TRANS>wolnyRynek</ms:TRAN_RODZAJ_TRANS>
+        <ms:TRAN_RODZAJ_RYNKU>rynekWtorny</ms:TRAN_RODZAJ_RYNKU>
+        <ms:TRAN_SPRZEDAJACY>osobaFizyczna</ms:TRAN_SPRZEDAJACY>
+        <ms:TRAN_KUPUJACY>osobaFizyczna</ms:TRAN_KUPUJACY>
+        <ms:TRAN_CENA_BRUTTO>1790000</ms:TRAN_CENA_BRUTTO>
+        <ms:TRAN_VAT></ms:TRAN_VAT>
+        <ms:DOK_OZNACZENIE></ms:DOK_OZNACZENIE>
+        <ms:DOK_DATA gml:id="dzialki.47433185.DOK_DATA"><gml:timePosition>2024-12-06</gml:timePosition></ms:DOK_DATA>
+        <ms:DOK_TWORCA></ms:DOK_TWORCA>
+        <ms:NIER_RODZAJ>nieruchomoscGruntowaNiezabudowana</ms:NIER_RODZAJ>
+        <ms:NIER_PRAWO>wlasnoscNieruchomosciGruntowej</ms:NIER_PRAWO>
+        <ms:NIER_UDZIAL>1/2</ms:NIER_UDZIAL>
+        <ms:NIER_POW_GRUNTU></ms:NIER_POW_GRUNTU>
+        <ms:NIER_OPIS></ms:NIER_OPIS>
+        <ms:NIER_CENA_BRUTTO>40000</ms:NIER_CENA_BRUTTO>
+        <ms:NIER_VAT></ms:NIER_VAT>
+        <ms:DZI_ID_DZIALKI>121905_4.0002.190/7</ms:DZI_ID_DZIALKI>
+        <ms:DZI_NR_DZIALKI>190/7</ms:DZI_NR_DZIALKI>
+        <ms:DZI_PRZEZN_WMPZP>budownictwoMieszkanioweJednorodzinne</ms:DZI_PRZEZN_WMPZP>
+        <ms:DZI_POW_EWID>463</ms:DZI_POW_EWID>
+        <ms:DZI_SPOSOB_UZYT>gruntyRolne</ms:DZI_SPOSOB_UZYT>
+        <ms:DZI_CENA_BRUTTO></ms:DZI_CENA_BRUTTO>
+        <ms:DZI_VAT></ms:DZI_VAT>
+        <ms:DZI_INFO></ms:DZI_INFO>
+        <ms:DZI_ADRES></ms:DZI_ADRES>
+      </ms:dzialki>
+    </wfs:member>
+<wfs:member>
+      <ms:dzialki gml:id="dzialki.47434526">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::2180">
+        		<gml:lowerCorner>227741.628357 587660.149464</gml:lowerCorner>
+        		<gml:upperCorner>227908.512912 587733.306661</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:GEOMETRIA>
+          <gml:Polygon gml:id="dzialki.47434526.1" srsName="urn:ogc:def:crs:EPSG::2180">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">227746.717678 587733.306661 227757.948580 587728.937510 227789.142409 587716.226736 227826.585698 587701.299451 227857.646786 587687.362475 227908.512912 587667.407598 227892.032453 587660.149464 227863.886317 587672.048987 227832.985849 587685.261823 227809.534883 587695.146317 227770.612310 587710.463042 227741.628357 587721.315160 227746.717678 587733.306661 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:GEOMETRIA>
+        <ms:gid>47434526</ms:gid>
+        <ms:SERWIS_RCN></ms:SERWIS_RCN>
+        <ms:TERYT>1219</ms:TERYT>
+        <ms:TRAN_PRZESTRZEN_NAZW>PL.PZGiK.9112.RCN</ms:TRAN_PRZESTRZEN_NAZW>
+        <ms:TRAN_LOKALNY_ID_IIP>a9b32eaf-87af-4dfb-83c9-b12fd55caa45</ms:TRAN_LOKALNY_ID_IIP>
+        <ms:TRAN_WERSJA_ID gml:id="dzialki.47434526.TRAN_WERSJA_ID"><gml:timePosition>2026-03-09T11:28:54Z</gml:timePosition></ms:TRAN_WERSJA_ID>
+        <ms:TRAN_OZNACZENIE_TRANS>49547</ms:TRAN_OZNACZENIE_TRANS>
+        <ms:TRAN_RODZAJ_TRANS>wolnyRynek</ms:TRAN_RODZAJ_TRANS>
+        <ms:TRAN_RODZAJ_RYNKU></ms:TRAN_RODZAJ_RYNKU>
+        <ms:TRAN_SPRZEDAJACY>osobaFizyczna</ms:TRAN_SPRZEDAJACY>
+        <ms:TRAN_KUPUJACY>osobaFizyczna</ms:TRAN_KUPUJACY>
+        <ms:TRAN_CENA_BRUTTO>20000</ms:TRAN_CENA_BRUTTO>
+        <ms:TRAN_VAT></ms:TRAN_VAT>
+        <ms:DOK_OZNACZENIE></ms:DOK_OZNACZENIE>
+        <ms:DOK_DATA gml:id="dzialki.47434526.DOK_DATA"><gml:timePosition>2026-02-19</gml:timePosition></ms:DOK_DATA>
+        <ms:DOK_TWORCA></ms:DOK_TWORCA>
+        <ms:NIER_RODZAJ>nieruchomoscGruntowaNiezabudowana</ms:NIER_RODZAJ>
+        <ms:NIER_PRAWO>wlasnoscNieruchomosciGruntowej</ms:NIER_PRAWO>
+        <ms:NIER_UDZIAL>1/1</ms:NIER_UDZIAL>
+        <ms:NIER_POW_GRUNTU></ms:NIER_POW_GRUNTU>
+        <ms:NIER_OPIS></ms:NIER_OPIS>
+        <ms:NIER_CENA_BRUTTO></ms:NIER_CENA_BRUTTO>
+        <ms:NIER_VAT></ms:NIER_VAT>
+        <ms:DZI_ID_DZIALKI>121902_2.0013.497/2</ms:DZI_ID_DZIALKI>
+        <ms:DZI_NR_DZIALKI>497/2</ms:DZI_NR_DZIALKI>
+        <ms:DZI_PRZEZN_WMPZP>terenRolniczy</ms:DZI_PRZEZN_WMPZP>
+        <ms:DZI_POW_EWID>2000</ms:DZI_POW_EWID>
+        <ms:DZI_SPOSOB_UZYT>gruntyRolne</ms:DZI_SPOSOB_UZYT>
+        <ms:DZI_CENA_BRUTTO></ms:DZI_CENA_BRUTTO>
+        <ms:DZI_VAT></ms:DZI_VAT>
+        <ms:DZI_INFO></ms:DZI_INFO>
+        <ms:DZI_ADRES></ms:DZI_ADRES>
+      </ms:dzialki>
+    </wfs:member>
+<wfs:member>
+      <ms:dzialki gml:id="dzialki.47366507">
+        <gml:boundedBy>
+        	<gml:Envelope srsName="urn:ogc:def:crs:EPSG::2180">
+        		<gml:lowerCorner>234257.500128 572472.159145</gml:lowerCorner>
+        		<gml:upperCorner>234284.290715 572540.752891</gml:upperCorner>
+        	</gml:Envelope>
+        </gml:boundedBy>
+        <ms:GEOMETRIA>
+          <gml:Polygon gml:id="dzialki.47366507.1" srsName="urn:ogc:def:crs:EPSG::2180">
+            <gml:exterior>
+              <gml:LinearRing>
+                <gml:posList srsDimension="2">234274.744430 572540.752891 234284.290715 572536.968587 234283.037823 572472.159145 234263.822180 572474.002550 234257.500128 572474.611462 234258.206581 572517.861188 234274.600172 572517.782791 234274.744430 572540.752891 </gml:posList>
+              </gml:LinearRing>
+            </gml:exterior>
+          </gml:Polygon>
+        </ms:GEOMETRIA>
+        <ms:gid>47366507</ms:gid>
+        <ms:SERWIS_RCN></ms:SERWIS_RCN>
+        <ms:TERYT>1219</ms:TERYT>
+        <ms:TRAN_PRZESTRZEN_NAZW>PL.PZGiK.9112.RCN</ms:TRAN_PRZESTRZEN_NAZW>
+        <ms:TRAN_LOKALNY_ID_IIP>0b56035e-2470-431b-b939-bc142d01b9f5</ms:TRAN_LOKALNY_ID_IIP>
+        <ms:TRAN_WERSJA_ID gml:id="dzialki.47366507.TRAN_WERSJA_ID"><gml:timePosition>2025-06-12T12:24:45Z</gml:timePosition></ms:TRAN_WERSJA_ID>
+        <ms:TRAN_OZNACZENIE_TRANS>47173</ms:TRAN_OZNACZENIE_TRANS>
+        <ms:TRAN_RODZAJ_TRANS>sprzedazZBonifikata</ms:TRAN_RODZAJ_TRANS>
+        <ms:TRAN_RODZAJ_RYNKU></ms:TRAN_RODZAJ_RYNKU>
+        <ms:TRAN_SPRZEDAJACY>osobaPrawna</ms:TRAN_SPRZEDAJACY>
+        <ms:TRAN_KUPUJACY>osobaPrawna</ms:TRAN_KUPUJACY>
+        <ms:TRAN_CENA_BRUTTO>14300</ms:TRAN_CENA_BRUTTO>
+        <ms:TRAN_VAT></ms:TRAN_VAT>
+        <ms:DOK_OZNACZENIE></ms:DOK_OZNACZENIE>
+        <ms:DOK_DATA gml:id="dzialki.47366507.DOK_DATA"><gml:timePosition>2025-05-22</gml:timePosition></ms:DOK_DATA>
+        <ms:DOK_TWORCA></ms:DOK_TWORCA>
+        <ms:NIER_RODZAJ>nieruchomoscGruntowaNiezabudowana</ms:NIER_RODZAJ>
+        <ms:NIER_PRAWO>wlasnoscNieruchomosciGruntowej</ms:NIER_PRAWO>
+        <ms:NIER_UDZIAL>1/1</ms:NIER_UDZIAL>
+        <ms:NIER_POW_GRUNTU></ms:NIER_POW_GRUNTU>
+        <ms:NIER_OPIS></ms:NIER_OPIS>
+        <ms:NIER_CENA_BRUTTO></ms:NIER_CENA_BRUTTO>
+        <ms:NIER_VAT></ms:NIER_VAT>
+        <ms:DZI_ID_DZIALKI>121905_5.0026.137/68</ms:DZI_ID_DZIALKI>
+        <ms:DZI_NR_DZIALKI>137/68</ms:DZI_NR_DZIALKI>
+        <ms:DZI_PRZEZN_WMPZP></ms:DZI_PRZEZN_WMPZP>
+        <ms:DZI_POW_EWID>1340</ms:DZI_POW_EWID>
+        <ms:DZI_SPOSOB_UZYT>gruntyZabudowaneIZurbanizowane</ms:DZI_SPOSOB_UZYT>
+        <ms:DZI_CENA_BRUTTO></ms:DZI_CENA_BRUTTO>
+        <ms:DZI_VAT></ms:DZI_VAT>
+        <ms:DZI_INFO></ms:DZI_INFO>
+        <ms:DZI_ADRES></ms:DZI_ADRES>
+      </ms:dzialki>
+    </wfs:member>
+</wfs:FeatureCollection>

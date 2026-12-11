@@ -13,6 +13,7 @@ import {
   setPropertyIgnored,
 } from "../../db/queries/properties";
 import { ensureSettings } from "../../db/queries/settings";
+import { rescoreDeals } from "../../deals/rescore";
 import type { RouteContext } from "../context";
 import { ApiError, parseId } from "../errors";
 
@@ -22,6 +23,12 @@ export function registerPropertyRoutes(app: Hono, ctx: RouteContext): void {
     const filters = parseFilterQuery(c.req.query());
     const items = await listProperties(ctx.db, filters, settings, ctx.now());
     return c.json({ items, total: items.length, center: settings.center, radiusKm: settings.radiusKm });
+  });
+
+  /** Recomputes every deal score now (the worker does it after each finished run). */
+  app.post("/api/deals/rescore", async (c) => {
+    const settings = await ensureSettings(ctx.db);
+    return c.json(await rescoreDeals(ctx.db, { now: ctx.now(), minDropPct: settings.alert.deals.priceDropPct }));
   });
 
   app.get("/api/properties/:id", async (c) => {

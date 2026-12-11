@@ -8,6 +8,7 @@ import { SOURCE_LABEL } from "@/i18n/pl";
 import { formatArea, formatDateTime, formatPln, formatPricePerM2 } from "@/lib/format";
 import { Badge, Button, ErrorText, Input, Spinner } from "../ui";
 import { cn } from "../ui/cn";
+import { DealDetails } from "./DealBadge";
 import { KindBadge } from "./PropertyCard";
 import { S7Distances } from "./S7Badge";
 
@@ -176,6 +177,8 @@ export function PropertyDrawer({
                 )}
               </div>
             </div>
+
+            <DealDetails item={data} />
 
             {s7.length > 0 && (
               <section>

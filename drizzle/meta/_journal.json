@@ -29,6 +29,27 @@
       "when": 1791144796949,
       "tag": "0003_aspiring_mach_iv",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797023168657,
+      "tag": "0004_lean_baron_strucker",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797023977822,
+      "tag": "0005_fearless_redwing",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797024514334,
+      "tag": "0006_petite_sandman",
+      "breakpoints": true
     }
   ]
 }

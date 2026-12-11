@@ -93,6 +93,18 @@ export function FiltersPanel({ filters, onChange, onReset, onlyNew, setOnlyNew, 
           <option value="only">Tylko aktualne</option>
           <option value="include">Pokaż też wygasłe</option>
         </Select>
+        <Select
+          className="col-span-2"
+          value={filters.dealScoreMin ?? ""}
+          onChange={(e) => onChange({ dealScoreMin: e.target.value === "" ? null : Number(e.target.value) })}
+          title="Ocena okazji: cena za m² wobec mediany podobnych ofert w okolicy (50 = mediana)"
+        >
+          <option value="">Każda cena wobec okolicy</option>
+          <option value="50">Nie drożej niż mediana okolicy (ocena ≥ 50)</option>
+          <option value="60">Ok. 10 % taniej niż okolica (ocena ≥ 60)</option>
+          <option value="70">Okazje — ok. 20 % taniej (ocena ≥ 70)</option>
+          <option value="80">Mocne okazje — ok. 30 % taniej (ocena ≥ 80)</option>
+        </Select>
       </div>
 
       <div className="flex flex-col gap-2">

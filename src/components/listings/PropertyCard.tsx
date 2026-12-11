@@ -7,6 +7,7 @@ import { KIND_LABEL, SOURCE_LABEL } from "@/i18n/pl";
 import { formatArea, formatKm, formatPln, formatPricePerM2, formatRelative } from "@/lib/format";
 import { Badge, Button } from "../ui";
 import { cn } from "../ui/cn";
+import { DealBadge } from "./DealBadge";
 import { S7Badge, s7FarNote } from "./S7Badge";
 
 export interface PropertyCardProps {
@@ -75,6 +76,7 @@ export const PropertyCard = memo(function PropertyCard({ item, isNew, distanceKm
     >
       <div className="mb-1 flex flex-wrap items-center gap-1.5">
         <KindBadge kind={item.kind} />
+        <DealBadge item={item} />
         {item.favorite && <Badge className="bg-pink-100 text-pink-700">♥ ulubione</Badge>}
         {isNew && <Badge className="bg-violet-100 text-violet-700">nowe</Badge>}
         {item.hidden && <Badge className="bg-slate-200 text-slate-600">ukryte</Badge>}
