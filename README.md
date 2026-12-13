@@ -73,7 +73,18 @@ Jednorazowa konfiguracja po stronie właściciela (konta i sekrety). Reszta — 
    Environment Variables*: aplikacja rozpoznaje po nich Vercela (`VERCEL`), a linki w powiadomieniach biorą z nich
    domenę produkcyjną, więc `APP_BASE_URL` nie jest potrzebny. Deploy preview bez `DATABASE_URL` się nie zbuduje
    (migracje nie mają bazy), a z nim pracuje na tej samej bazie co produkcja i jego build też ją migruje.
-3. **Sprawdzenie** (podstaw domenę projektu):
+3. **Logowanie Vercela (Deployment Protection)** — domena projektu może być za logowaniem Vercela także na
+   produkcji: zapytanie bez sesji dostaje wtedy `302` na `vercel.com/sso-api`, również `/api/health` i `/api/tick`.
+   Sprawdź: `curl -i https://<domena>/api/health`. Przy `302` zewnętrzny pinger nie dotrze do ticka, więc wybierz
+   jedno:
+   - **zostaw ochronę** (oferty widzisz tylko Ty, po zalogowaniu do Vercela) i utwórz sekret w *Settings →
+     Deployment Protection → Protection Bypass for Automation*. Każde zautomatyzowane wywołanie dostaje wtedy
+     dodatkowy nagłówek `x-vercel-protection-bypass: <sekret>` (albo parametr URL o tej samej nazwie). Jeśli po
+     utworzeniu albo zmianie sekretu nadal wraca `302`, zrób nowy deploy;
+   - **albo wyłącz** *Vercel Authentication* w tym samym miejscu — wtedy każdy, kto zna adres, zobaczy oferty
+     (operacje zapisu nadal chroni `APP_SECRET`).
+4. **Sprawdzenie** (podstaw domenę projektu; przy włączonej ochronie dodaj do każdego wywołania
+   `-H "x-vercel-protection-bypass: <sekret>"`):
 
    ```bash
    curl https://<domena>/api/health
@@ -83,13 +94,14 @@ Jednorazowa konfiguracja po stronie właściciela (konta i sekrety). Reszta — 
 
    Po odpowiedzi 202 tick pracuje dalej w tle do `SCRAPE_TICK_BUDGET_MS`; przy włączonym automatycznym pobieraniu
    przebieg pojawia się w zakładce „Pobieranie”.
-4. **cron-job.org** — nowe zadanie: URL `https://<domena>/api/tick`, co 10 minut, metoda GET, w *Advanced →
-   Headers* nagłówek `Authorization: Bearer <CRON_SECRET>`. Endpoint odpowiada od razu, więc limit 30 s pingera
-   nie przeszkadza; w historii zadania powinno być `202`. Pinger musi celować w domenę produkcyjną — deploye
-   preview są domyślnie za logowaniem Vercela (otwieraj je w przeglądarce zalogowanej do Vercela).
-5. **Cron Vercela** (`vercel.json`, raz dziennie ok. 10:00 UTC) sam wysyła ten sam `CRON_SECRET` i działa tylko
+5. **cron-job.org** — nowe zadanie: URL `https://<domena>/api/tick`, co 10 minut, metoda GET, w *Advanced →
+   Headers* nagłówek `Authorization: Bearer <CRON_SECRET>`, a przy włączonej ochronie z punktu 3 także
+   `x-vercel-protection-bypass: <sekret>`. Endpoint odpowiada od razu, więc limit 30 s pingera nie przeszkadza;
+   w historii zadania powinno być `202` (`302` oznacza, że pinger trafił na logowanie Vercela). Deploye preview są
+   zawsze za logowaniem Vercela — otwieraj je w przeglądarce zalogowanej do Vercela.
+6. **Cron Vercela** (`vercel.json`, raz dziennie ok. 10:00 UTC) sam wysyła ten sam `CRON_SECRET` i działa tylko
    na produkcji. Po zmianie `CRON_SECRET` zrób nowy deploy i popraw nagłówek w cron-job.org.
-6. Gdy wszystko działa, wyłącz stronę na Netlify.
+7. Gdy wszystko działa, wyłącz stronę na Netlify.
 
 Funkcje: `api/index.mjs` i `api/tick.mjs` to tylko wejścia dla Vercela; właściwy kod
 (`server/functions/*.ts`) pakuje `pnpm build:functions` (esbuild → `api/_build/`), które Vercel uruchamia sam
